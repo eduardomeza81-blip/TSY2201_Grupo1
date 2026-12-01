@@ -8,7 +8,9 @@ import { Usuarios } from './pages/usuarios/usuarios';
 import { Tutores } from './pages/tutores/tutores';
 
 import { authGuard } from './core/auth/auth-guard';
-
+import { Mascotas } from './pages/mascotas/mascotas';
+import { Citas } from './pages/citas/citas';
+import { Historiales } from './pages/historiales/historiales';
 export const routes: Routes = [
   {
     path: '',
@@ -38,6 +40,21 @@ export const routes: Routes = [
     path: 'tutores',
     component: Tutores,
     canActivate: [authGuard]
+  },
+  {
+  path: 'mascotas',
+  component: Mascotas,
+  canActivate: [authGuard]
+  },
+  {
+  path: 'citas',
+  component: Citas,
+  canActivate: [authGuard]
+  },
+  {
+  path: 'historiales',
+  component: Historiales,
+  canActivate: [authGuard]
   },
   {
     path: '**',

@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!nginx.conf
+!dist/
+!dist/vetcloud-frontend/
+!dist/vetcloud-frontend/browser/
+!dist/vetcloud-frontend/browser/**

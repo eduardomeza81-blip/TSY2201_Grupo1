@@ -1,0 +1,170 @@
+.contenedor {
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  color: #263238;
+}
+
+h1 {
+  color: #008080;
+  margin-bottom: 15px;
+  font-size: 32px;
+}
+
+h2 {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+p {
+  margin-bottom: 20px;
+}
+
+.selector-veterinaria {
+  margin-top: 25px;
+  margin-bottom: 25px;
+  max-width: 500px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  box-sizing: border-box;
+  background-color: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #008080;
+  outline-offset: 1px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 5px;
+  padding: 12px 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn-principal,
+.btn-editar {
+  background-color: #008080;
+  color: white;
+}
+
+.btn-principal:hover,
+.btn-editar:hover {
+  background-color: #006666;
+}
+
+.btn-secundario {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.btn-secundario:hover {
+  background-color: #cccccc;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.formulario {
+  background-color: #f5f8f8;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 25px;
+  margin-top: 25px;
+  max-width: 750px;
+}
+
+.formulario h2 {
+  color: #008080;
+  margin-top: 0;
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.acciones-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mensaje-exito {
+  color: green;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.mensaje-error {
+  color: #d32f2f;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 25px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+th {
+  background-color: #006666;
+  color: white;
+  padding: 15px;
+  text-align: left;
+}
+
+td {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+tbody tr:hover {
+  background-color: #f0f7f7;
+}
+
+@media (max-width: 768px) {
+  .contenedor {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .formulario {
+    padding: 15px;
+  }
+}

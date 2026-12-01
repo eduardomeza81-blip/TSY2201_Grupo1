@@ -1,0 +1,353 @@
+<div class="contenedor">
+
+  <h1>Administración de Citas</h1>
+
+  <p>Gestión de agenda y citas de VetCloud SaaS.</p>
+
+  <!-- Selección de veterinaria -->
+  <div class="selector-veterinaria">
+
+    <label for="veterinaria">
+      Seleccionar veterinaria
+    </label>
+
+    <select
+      id="veterinaria"
+      [(ngModel)]="idVeterinariaSeleccionada"
+      (ngModelChange)="cambiarVeterinaria()"
+      [disabled]="cargando || guardando">
+
+      <option [ngValue]="null">
+        Seleccionar veterinaria
+      </option>
+
+      <option
+        *ngFor="let veterinaria of veterinarias"
+        [ngValue]="veterinaria.idVeterinaria">
+
+        {{ veterinaria.nombre }}
+
+      </option>
+
+    </select>
+
+  </div>
+
+  <!-- Botón nueva cita -->
+  <button
+    type="button"
+    class="btn-primario"
+    (click)="abrirFormulario()"
+    [disabled]="
+      cargando ||
+      guardando ||
+      idVeterinariaSeleccionada === null
+    ">
+
+    Nueva cita
+
+  </button>
+
+  <!-- Mensajes -->
+  <p *ngIf="cargando">
+    Cargando información...
+  </p>
+
+  <p *ngIf="error" class="mensaje-error">
+    {{ error }}
+  </p>
+
+  <p *ngIf="mensajeExito" class="mensaje-exito">
+    {{ mensajeExito }}
+  </p>
+
+  <!-- Formulario -->
+  <div *ngIf="mostrarFormulario" class="formulario">
+
+    <h2>
+      {{
+        idCitaEditando !== null
+          ? 'Editar cita'
+          : 'Registrar nueva cita'
+      }}
+    </h2>
+
+    <form (ngSubmit)="guardarCita()">
+
+      <div class="campos-formulario">
+
+        <!-- Mascota -->
+        <div class="campo">
+
+          <label for="mascota">Mascota</label>
+
+          <select
+            id="mascota"
+            name="idMascota"
+            [(ngModel)]="datosCita.idMascota"
+            [disabled]="guardando">
+
+            <option [ngValue]="0">
+              Seleccionar mascota
+            </option>
+
+            <option
+              *ngFor="let mascota of mascotas"
+              [ngValue]="mascota.idMascota">
+
+              {{ mascota.nombre }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Médico veterinario -->
+        <div class="campo">
+
+          <label for="veterinario">
+            Médico veterinario
+          </label>
+
+          <select
+            id="veterinario"
+            name="idVeterinario"
+            [(ngModel)]="datosCita.idVeterinario"
+            [disabled]="guardando">
+
+            <option [ngValue]="0">
+              Seleccionar veterinario
+            </option>
+
+            <option
+              *ngFor="let veterinario of veterinarios"
+              [ngValue]="veterinario.idUsuario">
+
+              {{ veterinario.nombre }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Fecha y hora -->
+        <div class="campo">
+
+          <label for="fechaHora">
+            Fecha y hora
+          </label>
+
+          <input
+            id="fechaHora"
+            type="datetime-local"
+            name="fechaHora"
+            [(ngModel)]="datosCita.fechaHora"
+            [disabled]="guardando"
+            required>
+
+        </div>
+
+        <!-- Estado -->
+        <div class="campo">
+
+          <label for="estado">Estado</label>
+
+          <select
+            id="estado"
+            name="estado"
+            [(ngModel)]="datosCita.estado"
+            [disabled]="guardando">
+
+            <option
+              *ngFor="let estado of estados"
+              [ngValue]="estado">
+
+              {{ estado }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Motivo -->
+        <div class="campo campo-completo">
+
+          <label for="motivo">
+            Motivo de la consulta
+          </label>
+
+          <textarea
+            id="motivo"
+            name="motivo"
+            [(ngModel)]="datosCita.motivo"
+            rows="3"
+            maxlength="500"
+            [disabled]="guardando">
+          </textarea>
+
+        </div>
+
+      </div>
+
+      <p
+        *ngIf="errorFormulario"
+        class="mensaje-error">
+
+        {{ errorFormulario }}
+
+      </p>
+
+      <div class="acciones-formulario">
+
+        <button
+          type="submit"
+          class="btn-primario"
+          [disabled]="guardando || cargando">
+
+          {{
+            guardando
+              ? 'Guardando...'
+              : idCitaEditando !== null
+                ? 'Actualizar cita'
+                : 'Guardar cita'
+          }}
+
+        </button>
+
+        <button
+          type="button"
+          class="btn-secundario"
+          (click)="cancelarFormulario()"
+          [disabled]="guardando">
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Listado de citas -->
+  <h2>Citas registradas</h2>
+
+  <p *ngIf="!cargando && !error && citas.length === 0">
+    No existen citas registradas para esta veterinaria.
+  </p>
+
+  <div
+    class="tabla-contenedor"
+    *ngIf="!cargando && citas.length > 0">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Mascota</th>
+          <th>Médico veterinario</th>
+          <th>Fecha y hora</th>
+          <th>Motivo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let cita of citas">
+
+          <td>{{ cita.idCita }}</td>
+
+          <td>
+            {{ obtenerNombreMascota(cita.idMascota) }}
+          </td>
+
+          <td>
+            {{ obtenerNombreVeterinario(cita.idVeterinario) }}
+          </td>
+
+          <td>
+            {{ cita.fechaHora | date:'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td>{{ cita.motivo }}</td>
+
+          <td>
+
+            <span
+              class="estado"
+              [ngClass]="cita.estado.toLowerCase()">
+
+              {{ cita.estado }}
+
+            </span>
+
+          </td>
+
+          <td class="acciones-tabla">
+
+            <button
+              type="button"
+              class="btn-primario"
+              (click)="editarCita(cita)"
+              [disabled]="guardando">
+
+              Editar
+
+            </button>
+
+            <button
+              *ngIf="cita.estado === 'PROGRAMADA'"
+              type="button"
+              class="btn-confirmar"
+              (click)="cambiarEstado(cita, 'CONFIRMADA')"
+              [disabled]="guardando">
+
+              Confirmar
+
+            </button>
+
+            <button
+              *ngIf="cita.estado === 'CONFIRMADA'"
+              type="button"
+              class="btn-atender"
+              (click)="cambiarEstado(cita, 'ATENDIDA')"
+              [disabled]="guardando">
+
+              Atendida
+
+            </button>
+
+            <button
+              *ngIf="
+                cita.estado === 'PROGRAMADA' ||
+                cita.estado === 'CONFIRMADA'
+              "
+              type="button"
+              class="btn-cancelar"
+              (click)="cambiarEstado(cita, 'CANCELADA')"
+              [disabled]="guardando">
+
+              Cancelar
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

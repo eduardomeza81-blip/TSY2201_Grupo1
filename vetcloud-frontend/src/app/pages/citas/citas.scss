@@ -1,0 +1,228 @@
+.contenedor {
+  padding: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263238;
+}
+
+h1 {
+  color: #008080;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.selector-veterinaria {
+  margin-top: 25px;
+  margin-bottom: 25px;
+  max-width: 500px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  background-color: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #008080;
+  border-color: #008080;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 5px;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.btn-primario {
+  background-color: #008080;
+}
+
+.btn-secundario {
+  background-color: #757575;
+}
+
+.btn-confirmar {
+  background-color: #2e7d32;
+}
+
+.btn-atender {
+  background-color: #1565c0;
+}
+
+.btn-cancelar {
+  background-color: #c62828;
+}
+
+/* Formulario */
+
+.formulario {
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid #d5e3e3;
+  border-radius: 8px;
+  background-color: #f5fafa;
+}
+
+.formulario h2 {
+  margin-top: 0;
+  color: #008080;
+}
+
+.campos-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.campo {
+  min-width: 0;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.acciones-formulario {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+/* Tabla de citas */
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead {
+  background-color: #006666;
+  color: white;
+}
+
+th,
+td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #dddddd;
+}
+
+tbody tr:hover {
+  background-color: #eff6f6;
+}
+
+.acciones-tabla {
+  min-width: 180px;
+}
+
+.acciones-tabla button {
+  margin: 3px;
+  padding: 10px 14px;
+}
+
+/* Estados de las citas */
+
+.estado {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.programada {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.confirmada {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.atendida {
+  background-color: #ede7f6;
+  color: #512da8;
+}
+
+.cancelada {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* Mensajes */
+
+.mensaje-exito {
+  color: #008000;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.mensaje-error {
+  color: #c62828;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 768px) {
+  .contenedor {
+    padding: 15px;
+  }
+
+  .campos-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario {
+    padding: 15px;
+  }
+
+  table {
+    min-width: 900px;
+  }
+}

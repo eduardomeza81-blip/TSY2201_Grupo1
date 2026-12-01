@@ -1,0 +1,285 @@
+.contenedor {
+  padding: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #24313b;
+}
+
+h1 {
+  color: #008080;
+  margin-bottom: 15px;
+  font-size: 32px;
+}
+
+h2 {
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+h3 {
+  margin-top: 25px;
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #006666;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  max-width: 500px;
+}
+
+.campo label {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid #008080;
+  outline-offset: 1px;
+}
+
+.campo input:disabled,
+.campo select:disabled,
+.campo textarea:disabled {
+  background-color: #eeeeee;
+  cursor: not-allowed;
+}
+
+.formulario {
+  background-color: #f5f8f8;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 25px;
+  margin-top: 25px;
+  margin-bottom: 25px;
+  max-width: 800px;
+}
+
+.formulario h2 {
+  color: #008080;
+  margin-top: 0;
+}
+
+.formulario .campo {
+  max-width: 100%;
+}
+
+.btn {
+  border: none;
+  border-radius: 5px;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primario {
+  background-color: #008080;
+  color: white;
+}
+
+.btn-primario:hover {
+  background-color: #006666;
+}
+
+.btn-secundario {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secundario:hover {
+  background-color: #545b62;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Botones de acciones en las tablas */
+.acciones-tabla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.acciones-tabla .btn {
+  white-space: nowrap;
+}
+
+.mensaje-exito {
+  color: #008000;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.mensaje-error {
+  color: #c62828;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+thead {
+  background-color: #006666;
+  color: white;
+}
+
+th,
+td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #dddddd;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+td {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+tbody tr:hover {
+  background-color: #f0f7f7;
+}
+
+td .btn {
+  padding: 10px 15px;
+}
+
+/* Panel de archivos clínicos */
+.panel-archivos {
+  max-width: 1200px;
+  background-color: #f5f8f8;
+  border: 1px solid #b8d8d8;
+  border-left: 5px solid #008080;
+}
+
+.panel-archivos h2 {
+  margin-bottom: 20px;
+}
+
+.panel-archivos p {
+  line-height: 1.5;
+}
+
+.panel-archivos .campo {
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+/* Selector de archivos */
+.panel-archivos input[type='file'] {
+  padding: 12px;
+  border: 1px dashed #008080;
+  border-radius: 5px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.panel-archivos input[type='file']::file-selector-button {
+  background-color: #008080;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 15px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.panel-archivos input[type='file']::file-selector-button:hover {
+  background-color: #006666;
+}
+
+.panel-archivos input[type='file']:disabled,
+.panel-archivos input[type='file']:disabled::file-selector-button {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Tabla de archivos clínicos */
+.panel-archivos table {
+  min-width: 750px;
+  background-color: #ffffff;
+}
+
+.panel-archivos th,
+.panel-archivos td {
+  padding: 12px;
+}
+
+.panel-archivos td:last-child {
+  white-space: nowrap;
+}
+
+/* Diseño adaptable */
+@media (max-width: 768px) {
+  .contenedor {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .formulario {
+    padding: 15px;
+  }
+
+  .campo {
+    max-width: 100%;
+  }
+
+  .panel-archivos {
+    padding: 15px;
+  }
+
+  .panel-archivos .campo {
+    max-width: 100%;
+  }
+
+  .acciones-tabla {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

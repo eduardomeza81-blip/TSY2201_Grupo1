@@ -1,0 +1,298 @@
+<div class="contenedor">
+
+  <h1>Administración de Mascotas</h1>
+
+  <p>Gestión de pacientes de VetCloud SaaS.</p>
+
+  <!-- Selección de veterinaria -->
+  <div class="selector-veterinaria">
+
+    <label>Seleccionar veterinaria</label>
+
+    <select
+      [(ngModel)]="idVeterinariaSeleccionada"
+      (ngModelChange)="cambiarVeterinaria()"
+      [disabled]="cargando || guardando">
+
+      <option [ngValue]="null">
+        Selecciona una veterinaria
+      </option>
+
+      <option
+        *ngFor="let veterinaria of veterinarias"
+        [ngValue]="veterinaria.idVeterinaria">
+
+        {{ veterinaria.nombre }}
+
+      </option>
+
+    </select>
+
+  </div>
+
+  <!-- Botón de registro -->
+  <button
+    class="btn-principal"
+    (click)="abrirFormulario()"
+    [disabled]="cargando || guardando ||
+                idVeterinariaSeleccionada === null">
+
+    Nueva mascota
+
+  </button>
+
+  <!-- Mensajes -->
+  <p class="mensaje-exito" *ngIf="mensajeExito">
+    {{ mensajeExito }}
+  </p>
+
+  <p class="mensaje-error" *ngIf="error">
+    {{ error }}
+  </p>
+
+  <!-- Formulario -->
+  <div class="formulario" *ngIf="mostrarFormulario">
+
+    <h2>
+      {{ idMascotaEditando !== null
+        ? 'Editar mascota'
+        : 'Registrar nueva mascota' }}
+    </h2>
+
+    <form (ngSubmit)="guardarMascota()">
+
+      <div class="campo">
+
+        <label for="tutor">Tutor *</label>
+
+        <select
+          id="tutor"
+          name="tutor"
+          [(ngModel)]="datosMascota.idTutor"
+          required>
+
+          <option [ngValue]="0">
+            Selecciona un tutor
+          </option>
+
+          <option
+            *ngFor="let tutor of tutores"
+            [ngValue]="tutor.idTutor">
+
+            {{ tutor.nombre }} - {{ tutor.rut }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="nombre">Nombre *</label>
+
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="datosMascota.nombre"
+          maxlength="100"
+          required>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="especie">Especie *</label>
+
+        <input
+          id="especie"
+          type="text"
+          name="especie"
+          [(ngModel)]="datosMascota.especie"
+          placeholder="Ejemplo: Canino"
+          maxlength="60"
+          required>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="raza">Raza</label>
+
+        <input
+          id="raza"
+          type="text"
+          name="raza"
+          [(ngModel)]="datosMascota.raza"
+          maxlength="100">
+
+      </div>
+
+      <div class="campo">
+
+        <label for="sexo">Sexo</label>
+
+        <select
+          id="sexo"
+          name="sexo"
+          [(ngModel)]="datosMascota.sexo">
+
+          <option
+            *ngFor="let sexo of opcionesSexo"
+            [ngValue]="sexo">
+
+            {{ sexo }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="fechaNacimiento">
+          Fecha de nacimiento
+        </label>
+
+        <input
+          id="fechaNacimiento"
+          type="date"
+          name="fechaNacimiento"
+          [(ngModel)]="datosMascota.fechaNacimiento">
+
+      </div>
+
+      <div class="campo">
+
+        <label for="observaciones">
+          Observaciones
+        </label>
+
+        <textarea
+          id="observaciones"
+          name="observaciones"
+          [(ngModel)]="datosMascota.observaciones"
+          maxlength="1000"
+          rows="4">
+        </textarea>
+
+      </div>
+
+      <p class="mensaje-error" *ngIf="errorFormulario">
+        {{ errorFormulario }}
+      </p>
+
+      <div class="acciones-formulario">
+
+        <button
+          type="submit"
+          class="btn-principal"
+          [disabled]="guardando || cargando">
+
+          {{ guardando
+            ? 'Guardando...'
+            : idMascotaEditando !== null
+              ? 'Actualizar mascota'
+              : 'Guardar mascota' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="btn-secundario"
+          (click)="cancelarFormulario()"
+          [disabled]="guardando">
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Listado de mascotas -->
+  <h2>Mascotas registradas</h2>
+
+  <p *ngIf="cargando">
+    Cargando mascotas...
+  </p>
+
+  <p *ngIf="!cargando && !error && mascotas.length === 0">
+    No existen mascotas registradas para esta veterinaria.
+  </p>
+
+  <div
+    class="tabla-contenedor"
+    *ngIf="!cargando && mascotas.length > 0">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Especie</th>
+          <th>Raza</th>
+          <th>Sexo</th>
+          <th>Fecha nacimiento</th>
+          <th>Tutor</th>
+          <th>Observaciones</th>
+          <th>Acciones</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let mascota of mascotas">
+
+          <td>{{ mascota.idMascota }}</td>
+
+          <td>{{ mascota.nombre }}</td>
+
+          <td>{{ mascota.especie }}</td>
+
+          <td>{{ mascota.raza || '-' }}</td>
+
+          <td>{{ mascota.sexo || '-' }}</td>
+
+          <td>
+            {{ mascota.fechaNacimiento
+              ? (mascota.fechaNacimiento | date:'dd/MM/yyyy')
+              : '-' }}
+          </td>
+
+          <td>
+            {{ obtenerNombreTutor(mascota.idTutor) }}
+          </td>
+
+          <td>{{ mascota.observaciones || '-' }}</td>
+
+          <td>
+
+            <button
+              class="btn-editar"
+              (click)="editarMascota(mascota)"
+              [disabled]="guardando || cargando">
+
+              Editar
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

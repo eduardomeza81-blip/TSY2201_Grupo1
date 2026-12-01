@@ -26,9 +26,10 @@ export const msalConfig: Configuration = {
       `${b2cConfig.tenantName}.b2clogin.com`
     ],
 
-    redirectUri: 'http://localhost:4200',
-
-    postLogoutRedirectUri: 'http://localhost:4200/login'
+    //redirectUri: 'http://localhost:4200',    
+    redirectUri: window.location.origin,
+    //postLogoutRedirectUri: 'http://localhost:4200/login'
+    postLogoutRedirectUri: window.location.origin
   },
 
   cache: {

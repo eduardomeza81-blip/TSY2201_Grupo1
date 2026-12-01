@@ -1,0 +1,461 @@
+<div class="contenedor">
+
+  <h1>Administración de Historiales Clínicos</h1>
+
+  <p>
+    Gestión de atenciones e historiales clínicos de VetCloud SaaS.
+  </p>
+
+  <!-- Seleccionar veterinaria -->
+  <div class="campo">
+    <label>Seleccionar veterinaria</label>
+
+    <select
+      [(ngModel)]="idVeterinariaSeleccionada"
+      (ngModelChange)="cambiarVeterinaria()"
+      [disabled]="cargando || guardando || subiendoArchivo || descargandoArchivo">
+
+      <option [ngValue]="null">
+        Seleccionar veterinaria
+      </option>
+
+      <option
+        *ngFor="let veterinaria of veterinarias"
+        [ngValue]="veterinaria.idVeterinaria">
+
+        {{ veterinaria.nombre }}
+
+      </option>
+
+    </select>
+  </div>
+
+  <!-- Filtrar por mascota -->
+  <div class="campo">
+    <label>Filtrar por mascota</label>
+
+    <select
+      [(ngModel)]="idMascotaSeleccionada"
+      (ngModelChange)="filtrarPorMascota()"
+      [disabled]="cargando || guardando || mostrarFormulario || mostrarArchivos">
+
+      <option [ngValue]="null">
+        Todas las mascotas
+      </option>
+
+      <option
+        *ngFor="let mascota of mascotas"
+        [ngValue]="mascota.idMascota">
+
+        {{ mascota.nombre }}
+
+      </option>
+
+    </select>
+  </div>
+
+  <!-- Botón nuevo historial -->
+  <button
+    class="btn btn-primario"
+    (click)="abrirFormulario()"
+    [disabled]="cargando || guardando || mostrarArchivos || idVeterinariaSeleccionada === null">
+
+    Nuevo historial clínico
+
+  </button>
+
+  <!-- Mensajes -->
+  <p *ngIf="error" class="mensaje-error">
+    {{ error }}
+  </p>
+
+  <p *ngIf="mensajeExito" class="mensaje-exito">
+    {{ mensajeExito }}
+  </p>
+
+  <!-- Formulario -->
+  <div *ngIf="mostrarFormulario" class="formulario">
+
+    <h2>
+      {{ idHistorialEditando !== null
+        ? 'Editar historial clínico'
+        : 'Registrar historial clínico' }}
+    </h2>
+
+    <form (ngSubmit)="guardarHistorial()">
+
+      <!-- Mascota -->
+      <div class="campo">
+        <label>Mascota</label>
+
+        <select
+          name="idMascota"
+          [(ngModel)]="datosHistorial.idMascota"
+          [disabled]="guardando || idHistorialEditando !== null"
+          required>
+
+          <option [ngValue]="0">
+            Seleccionar mascota
+          </option>
+
+          <option
+            *ngFor="let mascota of mascotas"
+            [ngValue]="mascota.idMascota">
+
+            {{ mascota.nombre }}
+
+          </option>
+
+        </select>
+      </div>
+
+      <!-- Médico veterinario -->
+      <div class="campo">
+        <label>Médico veterinario</label>
+
+        <select
+          name="idVeterinario"
+          [(ngModel)]="datosHistorial.idVeterinario"
+          [disabled]="guardando || idHistorialEditando !== null"
+          required>
+
+          <option [ngValue]="0">
+            Seleccionar veterinario
+          </option>
+
+          <option
+            *ngFor="let veterinario of veterinarios"
+            [ngValue]="veterinario.idUsuario">
+
+            {{ veterinario.nombre }}
+
+          </option>
+
+        </select>
+      </div>
+
+      <!-- Fecha de atención -->
+      <div class="campo">
+        <label>Fecha y hora de atención</label>
+
+        <input
+          type="datetime-local"
+          name="fechaAtencion"
+          [(ngModel)]="datosHistorial.fechaAtencion"
+          [disabled]="guardando || idHistorialEditando !== null"
+          required>
+
+      </div>
+
+      <!-- Diagnóstico -->
+      <div class="campo">
+        <label>Diagnóstico</label>
+
+        <textarea
+          name="diagnostico"
+          [(ngModel)]="datosHistorial.diagnostico"
+          [disabled]="guardando"
+          rows="4"
+          placeholder="Ingresar diagnóstico del paciente">
+        </textarea>
+
+      </div>
+
+      <!-- Tratamiento -->
+      <div class="campo">
+        <label>Tratamiento</label>
+
+        <textarea
+          name="tratamiento"
+          [(ngModel)]="datosHistorial.tratamiento"
+          [disabled]="guardando"
+          rows="4"
+          placeholder="Ingresar tratamiento indicado">
+        </textarea>
+
+      </div>
+
+      <!-- Observaciones -->
+      <div class="campo">
+        <label>Observaciones</label>
+
+        <textarea
+          name="observaciones"
+          [(ngModel)]="datosHistorial.observaciones"
+          [disabled]="guardando"
+          rows="4"
+          placeholder="Ingresar observaciones adicionales">
+        </textarea>
+
+      </div>
+
+      <p *ngIf="errorFormulario" class="mensaje-error">
+        {{ errorFormulario }}
+      </p>
+
+      <div class="acciones">
+
+        <button
+          type="submit"
+          class="btn btn-primario"
+          [disabled]="guardando || cargando">
+
+          {{ guardando
+            ? 'Guardando...'
+            : idHistorialEditando !== null
+              ? 'Actualizar historial'
+              : 'Guardar historial' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secundario"
+          (click)="cancelarFormulario()"
+          [disabled]="guardando">
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Administración de archivos clínicos -->
+  <div
+    *ngIf="mostrarArchivos && historialSeleccionado"
+    class="formulario panel-archivos">
+
+    <h2>Archivos clínicos</h2>
+
+    <p>
+      <strong>Historial:</strong>
+      {{ historialSeleccionado.idHistorial }}
+    </p>
+
+    <p>
+      <strong>Mascota:</strong>
+      {{ obtenerNombreMascota(historialSeleccionado.idMascota) }}
+    </p>
+
+    <p>
+      <strong>Fecha de atención:</strong>
+      {{ historialSeleccionado.fechaAtencion | date:'dd/MM/yyyy HH:mm' }}
+    </p>
+
+    <!-- Seleccionar archivo -->
+    <div class="campo">
+
+      <label>Seleccionar archivo clínico</label>
+
+      <input
+        type="file"
+        (change)="seleccionarArchivo($event)"
+        [disabled]="subiendoArchivo || cargandoArchivos || descargandoArchivo">
+
+    </div>
+
+    <p *ngIf="archivoSeleccionado">
+      Archivo seleccionado:
+      {{ archivoSeleccionado.name }}
+    </p>
+
+    <div class="acciones">
+
+      <button
+        type="button"
+        class="btn btn-primario"
+        (click)="cargarArchivo()"
+        [disabled]="!archivoSeleccionado || subiendoArchivo || cargandoArchivos || descargandoArchivo">
+
+        {{ subiendoArchivo
+          ? 'Cargando archivo...'
+          : 'Cargar archivo' }}
+
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secundario"
+        (click)="cerrarArchivos()"
+        [disabled]="subiendoArchivo || descargandoArchivo">
+
+        Cerrar archivos
+
+      </button>
+
+    </div>
+
+    <!-- Mensajes de archivos -->
+    <p *ngIf="errorArchivos" class="mensaje-error">
+      {{ errorArchivos }}
+    </p>
+
+    <p *ngIf="mensajeArchivos" class="mensaje-exito">
+      {{ mensajeArchivos }}
+    </p>
+
+    <!-- Listado de archivos -->
+    <h3>Archivos adjuntos</h3>
+
+    <p *ngIf="cargandoArchivos">
+      Cargando archivos clínicos...
+    </p>
+
+    <p *ngIf="!cargandoArchivos && !errorArchivos && archivos.length === 0">
+      No existen archivos asociados a este historial clínico.
+    </p>
+
+    <div
+      class="tabla-contenedor"
+      *ngIf="!cargandoArchivos && archivos.length > 0">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre del archivo</th>
+            <th>Tipo</th>
+            <th>Tamaño</th>
+            <th>Fecha de carga</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let archivo of archivos">
+
+            <td>{{ archivo.idArchivo }}</td>
+
+            <td>{{ archivo.nombreArchivo }}</td>
+
+            <td>{{ archivo.tipoArchivo }}</td>
+
+            <td>
+              {{ formatearTamano(archivo.tamanoArchivo) }}
+            </td>
+
+            <td>
+              {{ archivo.fechaCarga | date:'dd/MM/yyyy HH:mm' }}
+            </td>
+
+            <td>
+
+              <button
+                type="button"
+                class="btn btn-primario"
+                (click)="descargarArchivo(archivo)"
+                [disabled]="subiendoArchivo || descargandoArchivo">
+
+                Descargar
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- Listado de historiales -->
+  <h2>Historiales clínicos registrados</h2>
+
+  <p *ngIf="cargando">
+    Cargando historiales clínicos...
+  </p>
+
+  <p *ngIf="!cargando && !error && historiales.length === 0">
+    No existen historiales clínicos registrados.
+  </p>
+
+  <div
+    class="tabla-contenedor"
+    *ngIf="!cargando && historiales.length > 0">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Mascota</th>
+          <th>Médico veterinario</th>
+          <th>Fecha de atención</th>
+          <th>Diagnóstico</th>
+          <th>Tratamiento</th>
+          <th>Observaciones</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let historial of historiales">
+
+          <td>{{ historial.idHistorial }}</td>
+
+          <td>
+            {{ obtenerNombreMascota(historial.idMascota) }}
+          </td>
+
+          <td>
+            {{ obtenerNombreVeterinario(historial.idVeterinario) }}
+          </td>
+
+          <td>
+            {{ historial.fechaAtencion | date:'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td>{{ historial.diagnostico || '-' }}</td>
+
+          <td>{{ historial.tratamiento || '-' }}</td>
+
+          <td>{{ historial.observaciones || '-' }}</td>
+
+          <td>
+
+            <div class="acciones-tabla">
+
+              <button
+                type="button"
+                class="btn btn-primario"
+                (click)="editarHistorial(historial)"
+                [disabled]="guardando || cargando || mostrarArchivos">
+
+                Editar
+
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-secundario"
+                (click)="abrirArchivos(historial)"
+                [disabled]="guardando || cargando || mostrarFormulario || subiendoArchivo || descargandoArchivo">
+
+                Archivos
+
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
